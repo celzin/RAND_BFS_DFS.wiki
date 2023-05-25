@@ -1,0 +1,1 @@
+O algoritmo por completo possui '' funções.
