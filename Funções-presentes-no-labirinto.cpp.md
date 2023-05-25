@@ -1,1 +1,0 @@
-Funções presentes no labirinto.cpp
