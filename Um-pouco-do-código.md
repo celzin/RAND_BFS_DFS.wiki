@@ -19,3 +19,26 @@ Ele fornece a definição da classe e de seus métodos. A classe "Arquivo" possu
 O código também inclui algumas bibliotecas padrão, como `<iostream>`, `<vector>`, `<string>`, `<fstream>`, `<sstream>`, para permitir o uso de suas funções e objetos nessa classe.
 
 # const.hpp
+
+Esse código define constantes simbólicas e sequências de escape para controle de cores e formatação no terminal. 
+
+As constantes simbólicas definidas são:
+- `DESCOBERTO` com o valor 6
+- `VISITADO` com o valor 5
+- `INIMIGO` com o valor 9
+- `DESTINO` com o valor 3
+- `CAMINHO` com o valor 0
+- `PAREDE` com o valor 1
+
+As sequências de escape definidas são:
+- `AMARELO` que representa a cor amarela no terminal
+- `VERMELHO` que representa a cor vermelha no terminal
+- `VERDE` que representa a cor verde no terminal
+- `VERMELHO_BACKGROUND` que representa o fundo vermelho no terminal
+- `VERDE_BACKGROUND` que representa o fundo verde no terminal
+- `AZUL` que representa a cor azul no terminal
+- `CINZA` que representa a cor cinza no terminal
+- `CINZA_BACKGROUND` que representa o fundo cinza no terminal
+- `RESET` que redefine as configurações de cores e formatação para os valores padrão
+
+Essas definições foram usadas para adicionar cores e formatação a saídas de texto no terminal, permitindo uma exibição visualmente mais agradável.
