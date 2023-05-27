@@ -16,7 +16,128 @@
 
 # labirinto.cpp
 
+### `void Labirinto::aleatoria(int **m)`:
+
+> Responsável pelo funcionamento do `Labirinto Randômico`, garante que o arquivo `"dataset/log_aleatoria.data"` esteja disponível para escrever o novo log.
+
+> Possui variáveis `x` e `y`, que são inicializadas com zero, representando a posição inicial do labirinto. Utiliza-se da função `srand` para inicializar os números aleatórios da matriz. Em um loop while, o código gera aleatoriamente um deslocamento (`i` e `j`) para a próxima posição do labirinto. Os valores possíveis para `i` e `j` são -1, 0 e 1, representando os movimentos para `cima/baixo` e `esquerda/direita` no labirinto.
+
+> Se a nova posição (`x` e `y`) contém um inimigo, representado por `INIMIGO`, ele é removido do labirinto (definido como zero) e a posição atual é reinicializada para a posição inicial. O código incrementa a contagem de movimentos (`qtd`) e chama a função `printMatriz` para imprimir a matriz do labirinto no arquivo de log, destacando a posição atual. O código mede o tempo decorrido desde o início da função até esse ponto e armazena o valor na variável `tempo`.
+
+> O loop continua até que a posição atual seja o destino (`DESTINO`), representando a saída do labirinto. Após sair do loop, o código limpa a tela, exibe a mensagem "• LABIRINTO RANDÔMICO FINALIZADO" em vermelho e imprime o nome do labirinto. É exibida uma mensagem com o nome do arquivo de log, para que o usuário acesse para visualizar informações detalhadas sobre o percurso gerado. 
+
+### `bool Labirinto::checkMovimento(int **m, int x, int y, int i, int j)`:
+
+> É utilizada para verificar se um determinado movimento em um labirinto é válido ou não. Recebe como parâmetros a matriz do labirinto `m`, as coordenadas `x` e `y`, e os deslocamentos `i` e `j` que representam o movimento a ser verificado.
+
+> Inicia-se verificando caso a posição resultante após o movimento está fora dos limites do labirinto. Isso é feito comparando as coordenadas `x + i` e `y + j` com os valores mínimo e máximo possíveis (`0` e `N - 1`). Se a posição estiver fora dos limites, a função retorna `false`, indicando que o movimento não é válido.
+
+> Também é responsável por verificar se o movimento é na horizontal (ou seja, `i` é igual a zero). Se for, ela verifica se a próxima posição no eixo horizontal (`y + j`) não é uma parede (`PAREDE`). Se não for uma parede, a função retorna `true`, indicando que o movimento é válido.
+
+> Se o movimento não for na horizontal, a função verifica se o movimento é na vertical (ou seja, `j` é igual a zero). Se for, ela verifica se a próxima posição no eixo vertical (`x + i`) não é uma parede (`PAREDE`). Se não for uma parede, a função retorna `true`, indicando que o movimento é válido.
+
+> Caso nenhuma das condições anteriores seja atendida, a função retorna `false`, indicando que o movimento não é válido.
+
+### `void Labirinto::BFS(int **m)`:
+
+> Responsável pelo funcionamento do `Labirinto BFS`, garante que o arquivo `"dataset/log_BFS.data"` esteja disponível para escrever o novo log.
+
+> Em seguida, é inicializado o tempo de execução e alocada memória para uma cópia do labirinto `copia`, que será utilizada para marcar os caminhos descobertos e visitados durante a execução do algoritmo.
+
+> Os elementos da matriz original `m` são copiados para a matriz `copia`. As variáveis `x` e `y` são inicializadas com as coordenadas do ponto inicial do labirinto e a quantidade de passos `qtd` é também inicializada.
+
+> É criada uma fila de pares de inteiros para armazenar as coordenadas a serem exploradas. Inicialmente, a fila contém o par de coordenadas correspondente ao ponto inicial. Enquanto a fila não estiver vazia, o algoritmo continua a explorar o labirinto. O primeiro elemento da fila é removido e suas coordenadas são armazenadas nas variáveis `x` e `y`.
+
+> Se a posição atual for o destino, ou seja, `m[x][y]` é igual a `DESTINO`, o algoritmo chegou ao destino e o percurso será finalizado.
+
+### `void Labirinto::searchCaminho(int **m, int **copia, int x, int y)`
+
+> Essa função é responsável por realizar a busca do caminho no labirinto. Verifica se é possível se mover para baixo (incremento de x em 1) a partir da posição atual. Se a posição abaixo não for uma parede (`PAREDE`) e ainda não tiver sido visitada nem descoberta, as seguintes ações são executadas:
+
+   - As coordenadas da posição abaixo são adicionadas à fila de coordenadas (`fila`) e as coordenadas da posição atual são adicionadas à pilha de coordenadas (`pilha`).
+   - A posição abaixo é marcada como descoberta em `copia`.
+   - A função retorna, encerrando a execução.
+
+> Em seguida, o código verifica se é possível se mover para a direita (incremento de y em 1) a partir da posição atual. Se a posição à direita não for uma parede (`PAREDE`) e ainda não tiver sido visitada nem descoberta, as seguintes ações são executadas:
+
+   - As coordenadas da posição à direita são adicionadas à fila de coordenadas (`fila`) e as coordenadas da posição atual são adicionadas à pilha de coordenadas (`pilha`).
+   - A posição à direita é marcada como descoberta em `copia`.
+   - A função retorna, encerrando a execução.
+
+Essa função é responsável por adicionar as posições vizinhas válidas (não parede, não visitada nem descoberta) à fila de coordenadas e à pilha de coordenadas. Isso permite que o algoritmo continue a explorar essas posições em profundidade, seguindo um caminho específico dentro do labirinto.
+
+### `void Labirinto::DFS(int **m)`
+
+> Responsável pelo funcionamento do `Labirinto DFS`, garante que o arquivo `"dataset/log_DFS.data"` esteja disponível para escrever o novo log. 
+
+> É inicializada uma variável `t1` para marcar o tempo de início da execução do algoritmo. É criada uma matriz de cópia `copia` para armazenar uma cópia da matriz original `m`. Isso permite marcar as posições visitadas durante a busca sem modificar a matriz original. As coordenadas iniciais `x` e `y` são definidas como 0, e a contagem `qtd` é iniciada como 0 para contar o número de passos da busca. As coordenadas `cord_1` e `cord_2` são inicializadas como 0. Essas variáveis são usadas para indicar as coordenadas iniciais na fila de coordenadas.
+
+> As filas `fila` e `pilha` são esvaziadas para garantir que estejam vazias antes de iniciar a busca. As coordenadas iniciais são adicionadas à fila de coordenadas.
+
+> Em um loop while, enquanto a fila de coordenadas não estiver vazia, os seguintes passos são executados:
+
+   - A contagem é incrementada.
+   - A frente da fila de coordenadas é removida e suas coordenadas `x` e `y` são atualizadas.
+   - Se a posição atual for o destino (`DESTINO`), o labirinto final é impresso, um relatório é gerado e o algoritmo é encerrado.
+   - A posição atual é marcada como visitada em `copia`.
+   - A função `searchCaminho` é chamada para explorar as posições vizinhas válidas e adicioná-las à fila de coordenadas e à pilha de coordenadas.
+   - O labirinto atual é impresso.
+   - Se a posição atual for um inimigo (`INIMIGO`), o labirinto é atualizado, a fila é reiniciada e as coordenadas iniciais são adicionadas novamente à fila.
+
+
+### `void Labirinto::logs(char *str, int **copia, int x, int y, int linha, int coluna)`
+
+> A função `logs` é responsável por gerar registros de log durante a execução do algoritmo de busca no labirinto.
+
+> São registradas as seguintes informações no arquivo de log:
+   - Um cabeçalho indicando o início do registro.
+   - As coordenadas da posição atual (`linha` e `coluna`).
+   - As coordenadas `x` e `y` da posição atual.
+   - Em seguida, a matriz de cópia é percorrida, e cada elemento é impresso no arquivo de log de acordo com seu valor:
+     - Se a posição atual corresponder às coordenadas `x` e `y`, é impresso ">X<" para indicar a posição atual.
+     - Se o elemento for uma parede (`PAREDE`), é impresso "[ # ]".
+     - Se o elemento for visitado (`VISITADO`), é impresso "[ - ]".
+     - Se o elemento for descoberto (`DESCOBERTO`), é impresso "[ + ]".
+     - Se o elemento for o destino (`DESTINO`), é impresso "[ ? ]".
+     - Se o elemento for um inimigo (`INIMIGO`), é impresso "[ * ]".
+     - Caso contrário, é impresso "[ 1 ]".
+   - Em seguida, é impresso um rodapé indicando o final do registro.
+
+### `void Labirinto::relatorio(const char *labirintos, double tempo, int qtd_passos)`
+
+> A função `relatorio` é responsável por gerar um relatório resumido das informações do percurso realizado no labirinto. O nome do arquivo de saída é formatado como "dataset/output.data".
+
+> As seguintes informações são registradas no arquivo de saída:
+   - Um cabeçalho indicando o início do relatório.
+   - Uma descrição do propósito do relatório.
+   - O tipo de labirinto (`labirintos`).
+   - O tempo de execução em segundos (`tempo`).
+   - A quantidade de passos percorridos (`qtd_passos`).
+   - Um rodapé indicando o final do relatório.
+
+### `void Labirinto::printMatriz(char *str, int **m, int x, int y)`:
+
+> A função `printMatriz` é responsável por exibir a representação visual da matriz do labirinto no console e chamar a função `logs` para registrar a matriz no arquivo de log. Apenas utilizada no momento de desenvolvimento.
+
+> A função `printMatriz` exibe a representação visual do labirinto no console e registra essa representação no arquivo de log para posterior análise e visualização do percurso realizado pelo algoritmo de busca.
+
 # arquivo.cpp
+
+### `void Arquivo::readFile(vector<string> &matriz)`:
+
+> A função `readFile` é responsável por ler o conteúdo de um arquivo de texto e armazenar cada linha do arquivo em um vetor de strings.
+
+> É criado um objeto `ifstream` chamado `myfile` e é feita a tentativa de abrir o arquivo "dataset/input.data". O objeto `ifstream` é usado para ler dados de um arquivo. O método `getline()` é utilizado para ler cada linha do arquivo e armazená-la na variável `line`.
+
+> Dentro do loop, a linha lida é adicionada ao vetor `matriz` utilizando o método `push_back()`, que adiciona um elemento ao final do vetor. Após percorrer todas as linhas do arquivo, o arquivo é fechado utilizando o método `close()` do objeto `myfile`. Caso o arquivo não possa ser aberto, é exibida uma mensagem de erro no console.
+
+### `int Arquivo::tokenizarPrimeiraLinha(string text)`:
+
+> A função `tokenizarPrimeiraLinha` recebe uma string `text` como entrada, que representa a primeira linha do arquivo. Ela tem a finalidade de extrair o primeiro token dessa linha e convertê-lo em um valor inteiro. É definido o caractere delimitador `del` como um espaço em branco. Em seguida, é declarada uma string `token` para armazenar cada token extraído da linha. Utilizando o método `getline()` do objeto `sstream`, é feita a leitura da primeira ocorrência de um token delimitado pelo caractere `del`. Se não for possível extrair um token ou ocorrer algum erro na conversão para inteiro, é retornado o valor 0.
+
+### `void Arquivo::tokenizar(string text, int **labirinto, int counterLine)`:
+
+A função `tokenizar` recebe uma string `text`, uma matriz `labirinto` e um contador de linha `counterLine` como entrada. Ela tem o objetivo de tokenizar a string `text`, que representa uma linha do labirinto, e armazenar os valores correspondentes na matriz `labirinto`.
 
 # labirinto.hpp
 
