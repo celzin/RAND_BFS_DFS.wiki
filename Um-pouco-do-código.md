@@ -1,3 +1,19 @@
+# main.cpp
+
+- Chama o método `readFile` da classe "Arquivo" para ler o conteúdo de um arquivo e armazená-lo no vetor `matriz`.
+
+- Percorre o vetor `matriz` e, utilizando os métodos `tokenizarPrimeiraLinha` e `tokenizar` da classe "Arquivo", preenche as matrizes `labirinto`, `labirinto1` e `labirinto2`.
+
+- Abre um arquivo chamado "dataset/output.data" em modo de escrita e o fecha imediatamente, criando um novo arquivo vazio.
+
+- Chama o método `aleatoria` da classe "Labirinto", passando a matriz `labirinto`.
+
+- Chama o método `BFS` da classe "Labirinto", passando a matriz `labirinto2`.
+
+- Chama o método `DFS` da classe "Labirinto", passando a matriz `labirinto1`.
+
+
+
 # labirinto.cpp
 
 # arquivo.cpp
