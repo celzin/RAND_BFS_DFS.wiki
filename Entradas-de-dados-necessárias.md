@@ -10,7 +10,7 @@ Existem alguns detalhes extremamente importantes a serem observados:
 
 Analogamente, todo o labirinto também pode ser digitado manualmente pelo usuário, mas não é o modo mais prático de fazê-lo.
 
-### Arquivo input.data
+## Arquivo input.data
 
 Neste arquivo estão as informações sobre a matriz, seu tamanho e os diferentes tipos de elementos possíveis.
 
@@ -18,7 +18,7 @@ A primeira linha do arquivo é onde se encontram as entradas NxN da matriz.
 
 ![image](https://github.com/celzin/RAND_BFS_DFS/assets/84406892/fa3e84a2-e51e-489e-9e12-46ad491f94b6)
 
-### Saída obtida
+## Saída obtida
 
 Ao finalizar a execução o programa, uma saída é gerada.
 
@@ -28,7 +28,7 @@ O nome do labirinto é exibido, sinalizando que o percurso foi concluído. Além
 
 Por fim, é indicado onde visualizar o output.
 
-### Arquivo log_aleatoria.data
+## Arquivo log_aleatoria.data
 
 Este arquivo é onde a função logs() faz seu trabalho. 
 
@@ -40,7 +40,7 @@ Utilizando como exemplo o `input.data` acima, onde possui seis Matrizes 7x7, obt
 
 Note na parte direita da imagem que o arquivo pode ser bem extenso dependendo do volume de dados a serem processados e caminho percorrido pelo jogador.
 
-### Arquivo log_BFS.data
+## Arquivo log_BFS.data
 
 Este arquivo é onde a função logs() faz seu trabalho. 
 
@@ -52,7 +52,7 @@ Utilizando como exemplo o `input.data` acima, onde possui seis Matrizes 7x7, obt
 
 Note na parte direita da imagem que o arquivo pode ser bem extenso dependendo do volume de dados a serem processados e caminho percorrido pelo jogador.
 
-### Arquivo log_DFS.data
+## Arquivo log_DFS.data
 
 Este arquivo é onde a função logs() faz seu trabalho. 
 
@@ -64,7 +64,7 @@ Utilizando como exemplo o `input.data` acima, onde possui seis Matrizes 7x7, obt
 
 Note na parte direita da imagem que o arquivo pode ser bem extenso dependendo do volume de dados a serem processados e caminho percorrido pelo jogador.
 
-### Arquivo output.data
+## Arquivo output.data
 
 Este arquivo é onde a função relatorio() faz seu trabalho.
 
