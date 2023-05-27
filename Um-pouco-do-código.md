@@ -1,3 +1,5 @@
+<p align="justify">
+
 # main.cpp
 
 - Chama o método `readFile` da classe "Arquivo" para ler o conteúdo de um arquivo e armazená-lo no vetor `matriz`.
@@ -204,3 +206,5 @@ As sequências de escape definidas são:
 - `RESET` que redefine as configurações de cores e formatação para os valores padrão
 
 Essas definições foram usadas para adicionar cores e formatação a saídas de texto no terminal, permitindo uma exibição visualmente mais agradável.
+
+</p>
