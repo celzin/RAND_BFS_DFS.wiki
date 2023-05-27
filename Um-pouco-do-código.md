@@ -4,9 +4,34 @@
 
 # labirinto.hpp
 
+> Header File da classe "Labirinto". 
+
+Ele inclui a definição da classe e de seus métodos. A classe "Labirinto" tem as seguintes características:
+
+Atributos privados:
+- `N`: um inteiro que representa o tamanho do labirinto.
+- `qtd`: um inteiro que representa a quantidade de passos.
+- `fila`: uma fila de pares de inteiros que será usada em um algoritmo de busca.
+- `pilha`: uma pilha de pares de inteiros que será usada em um algoritmo de busca.
+- `tempo`: um número de ponto flutuante que representa o tempo de execução.
+
+Métodos públicos:
+- `Labirinto`: um construtor que recebe um inteiro N e inicializa o tamanho do labirinto e a quantidade de passos.
+- `checkMovimento`: verifica se um determinado movimento é válido dentro do labirinto.
+- `aleatoria`: preenche o labirinto com valores aleatórios.
+- `BFS`: executa o algoritmo de busca em largura (BFS) no labirinto.
+- `DFS`: executa o algoritmo de busca em profundidade (DFS) no labirinto.
+- `printMatriz`: exibe a matriz do labirinto com formatação especial.
+- `searchCaminho`: busca o caminho no labirinto usando um algoritmo específico.
+- `logs`: exibe logs específicos do labirinto.
+- `relatorio`: gera um relatório com informações sobre o labirinto, tempo de execução e quantidade de passos.
+- `getQtd`: retorna a quantidade de passos realizados.
+
+O código também inclui algumas bibliotecas, como `<iostream>`, `<string>`, `<vector>`, `<queue>`, `<stack>`, `<ctime>`, `<ratio>`, `<chrono>`, `<thread>`, para permitir o uso de suas funções e objetos nessa classe. Ele também inclui o arquivo de cabeçalho `const.hpp`, que contém constantes e definições utilizadas na classe Labirinto.
+
 # arquivo.hpp
 
-> Header file da classe "Arquivo". 
+> Header File da classe "Arquivo". 
 
 Ele fornece a definição da classe e de seus métodos. A classe "Arquivo" possui três métodos:
 
