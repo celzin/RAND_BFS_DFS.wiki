@@ -1,3 +1,5 @@
+<p align="justify">
+
 No programa, há uma pasta chamada `dataset`, que contém um documento chamado `input.data`. Esse documento pode ser gerado utilizando o seguinte repositório Git como referência: [Generate Data To Maze](https://github.com/mpiress/GenerateDataToMaze).
 
 Existem alguns detalhes extremamente importantes a serem observados:
@@ -73,3 +75,5 @@ Este arquivo é onde a função relatorio() faz seu trabalho.
 Alguns exemplos são: quantidade de `tipo do labirinto`, `tempo de execução do labirinto (em segundos)`, `quantidade de passos percorridos`.
 
 ![image](https://github.com/celzin/RAND_BFS_DFS/assets/84406892/b93e0328-55a7-46e7-80ef-4997e4166d1b)
+
+</p>
