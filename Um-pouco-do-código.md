@@ -46,6 +46,7 @@
 ### `void Labirinto::BFS(int **m)`:
 
 <p align="justify">
+
 > Responsável pelo funcionamento do `Labirinto BFS`, garante que o arquivo `"dataset/log_BFS.data"` esteja disponível para escrever o novo log.
 
 > Em seguida, é inicializado o tempo de execução e alocada memória para uma cópia do labirinto `copia`, que será utilizada para marcar os caminhos descobertos e visitados durante a execução do algoritmo.
@@ -192,6 +193,7 @@ O código também inclui algumas bibliotecas, como `<iostream>`, `<string>`, `<v
 </p>
 
 # arquivo.hpp
+
 <p align="justify">
 > Header File da classe "Arquivo". 
 
@@ -205,7 +207,9 @@ Ele fornece a definição da classe e de seus métodos. A classe "Arquivo" possu
 
 O código também inclui algumas bibliotecas padrão, como `<iostream>`, `<vector>`, `<string>`, `<fstream>`, `<sstream>`, para permitir o uso de suas funções e objetos nessa classe.
 </p>
+
 # const.hpp
+
 <p align="justify">
 Esse código define constantes simbólicas e sequências de escape para controle de cores e formatação no terminal. 
 
@@ -229,5 +233,6 @@ As sequências de escape definidas são:
 - `RESET` que redefine as configurações de cores e formatação para os valores padrão
 
 Essas definições foram usadas para adicionar cores e formatação a saídas de texto no terminal, permitindo uma exibição visualmente mais agradável.
+
 </p>
 </p>
